@@ -1,8 +1,7 @@
 <template>
-  <div id="app">
-    <h1>MDViewer</h1>
-    <p>Um editor Markdown moderno estará disponível em breve...</p>
-  </div>
+  <MDEditor />
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import MDEditor from '@/components/MDEditor.vue';
+</script>
