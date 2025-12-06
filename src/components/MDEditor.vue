@@ -27,7 +27,7 @@
           <span>Preview</span>
         </div>
         <div class="flex-1 overflow-auto p-6">
-          <p style="color: var(--md-text-secondary)">Preview will appear here...</p>
+          <article class="prose prose-sm max-w-none prose-invert" v-html="renderedHtml" />
         </div>
       </div>
     </div>
@@ -35,9 +35,43 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import DOMPurify from 'dompurify';
+import { marked } from 'marked';
+import { computed, ref } from 'vue';
 
-const markdown = ref('# Bem-vindo ao MDViewer\n\nComece a digitar seu Markdown aqui....');
+marked.setOptions({
+  breaks: true,
+  gfm: true,
+});
+
+const markdown = ref(`# Bem-vindo ao MDViewer
+
+Um editor Markdown moderno com pré-visualização em tempo real.
+
+## Funcionalidades
+
+- **Pré-visualização ao vivo** - Veja seu conteúdo formatado em tempo real
+- **Compatibilidade total com GFM** - Compatível com GitHub Flavored Markdown
+
+## Formatação de texto
+
+Este texto está em **negrito**, este está em *itálico* e este está em ***ambos***.
+
+## Listas
+
+- Primeiro item
+- Segundo item
+- Terceiro item
+
+## Citações em bloco
+
+> "A melhor maneira de prever o futuro é criá-lo."
+`);
+
+const renderedHtml = computed(() => {
+  const rawHtml = marked(markdown.value) as string;
+  return DOMPurify.sanitize(rawHtml);
+});
 </script>
 
 <style scoped>
