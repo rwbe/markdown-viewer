@@ -36,6 +36,8 @@
 
 <script setup lang="ts">
 import DOMPurify from 'dompurify';
+import hljs from 'highlight.js';
+import 'highlight.js/styles/github-dark.css';
 import { marked } from 'marked';
 import { computed, ref } from 'vue';
 
@@ -44,28 +46,50 @@ marked.setOptions({
   gfm: true,
 });
 
+const renderer = new marked.Renderer();
+
+renderer.code = (token: any) => {
+  const language = token.lang || 'plaintext';
+  const code = token.text;
+  let highlighted = code;
+
+  try {
+    highlighted = hljs.highlight(code, { language, ignoreIllegals: true }).value;
+  } catch {
+    highlighted = DOMPurify.sanitize(code);
+  }
+
+  return `<pre style="background: var(--md-bg-secondary); border-color: var(--md-border);"><code class="hljs language-${language}">${highlighted}</code></pre>`;
+};
+
+renderer.codespan = (token: any) => {
+  return `<code style="background: var(--md-bg-tertiary); color: var(--md-accent);">${DOMPurify.sanitize(
+    token.text
+  )}</code>`;
+};
+
+marked.use({ renderer });
+
 const markdown = ref(`# Bem-vindo ao MDViewer
 
-Um editor Markdown moderno com pré-visualização em tempo real.
+Um editor Markdown moderno, com visualização em tempo real.
 
 ## Funcionalidades
 
-- **Pré-visualização ao vivo** - Veja seu conteúdo formatado em tempo real
-- **Compatibilidade total com GFM** - Compatível com GitHub Flavored Markdown
+- **Visualização ao vivo** - Veja seu conteúdo formatado em tempo real
+- **Destaque de sintaxe** - Blocos de código bonitos
 
-## Formatação de texto
+## Exemplo de código
 
-Este texto está em **negrito**, este está em *itálico* e este está em ***ambos***.
+\`\`\`javascript
+function cumprimentar(nome) {
+  console.log(\`Olá, \${nome}!\`)
+}
 
-## Listas
+cumprimentar('MDViewer')
+\`\`\`
 
-- Primeiro item
-- Segundo item
-- Terceiro item
-
-## Citações em bloco
-
-> "A melhor maneira de prever o futuro é criá-lo."
+Código inline \`code\` fica assim.
 `);
 
 const renderedHtml = computed(() => {
@@ -105,5 +129,15 @@ const renderedHtml = computed(() => {
 
 textarea::placeholder {
   color: var(--md-text-muted);
+}
+
+:deep(.prose pre) {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+:deep(.hljs) {
+  background: transparent;
 }
 </style>
