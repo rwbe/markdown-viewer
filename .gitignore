@@ -1,0 +1,25 @@
+# deps
+node_modules/
+
+# build
+dist/
+dist-ssr/
+.vite/
+
+# logs
+*.log
+logs/
+
+# ts
+*.tsbuildinfo
+
+# system / editor
+.DS_Store
+.idea/
+.vscode/
+!.vscode/extensions.json
+
+# misc
+coverage/
+*.local
+package-lock.json
