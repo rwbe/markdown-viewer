@@ -5,25 +5,42 @@
       style="background: var(--md-bg-secondary); border-color: var(--md-border)"
     >
       <div class="flex items-center gap-3">
-        <svg
-          class="w-6 h-6"
-          style="color: var(--md-accent)"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
-          <polyline points="14,2 14,8 20,8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <line x1="10" y1="9" x2="8" y2="9" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" class="w-8 h-8">
+          <g transform="translate(0,960) scale(0.1,-0.1)">
+            <!-- FUNDO -->
+            <path
+              fill="#21262D"
+              d="M490 9140 l-240 -260 -30 -4040 -30 -4040 300 -290 290 -300 4020 0 c4420 0 4370 -10 4590 620 140 390 150 7250 10 7830 -170 760 -40 740 -4610 740 l-4070 0 -230 -250z"
+            ></path>
+            <!-- ELEMENTOS INTERNOS -->
+            <path
+              fill="white"
+              d="M3940 7260 l890 -230 910 230 c1070 280 1120 290 1200 70 90 -210 -110 -430 -230 -250 -60 100 -260 80 -980 -110 l-910 -240 -880 230 c-580 160 -920 200 -980 140 -170 -170 -260 -110 -260 150 0 310 90 310 1240 10z"
+            ></path>
+            <path
+              fill="white"
+              d="M3660 6640 l1060 -270 -60 -760 c-80 -950 -80 -1130 0 -2390 l60 -1030 -230 60 c-130 40 -690 180 -1240 330 l-1000 270 -30 1900 c-10 1040 0 1950 20 2020 70 180 220 170 1420 -130z"
+            ></path>
+            <path
+              fill="white"
+              d="M7440 6740 c30 -90 60 -810 60 -1610 0 -1110 -30 -1440 -120 -1400 -90 20 -120 200 -100 540 50 640 -180 1170 -600 1430 -390 240 -1010 260 -1420 50 -150 -80 -300 -150 -320 -150 -20 0 -40 170 -40 390 l0 380 1030 260 c1220 300 1430 320 1510 110z"
+            ></path>
+            <path
+              fill="white"
+              d="M6580 5450 c440 -370 580 -770 430 -1260 l-120 -390 510 -480 c380 -350 500 -520 450 -640 -40 -100 -120 -180 -180 -180 -160 0 -870 720 -870 880 0 110 -80 130 -370 70 -1020 -210 -1630 210 -1630 1100 0 470 140 710 530 950 440 270 890 250 1250 -50z"
+            ></path>
+            <path
+              fill="white"
+              d="M5360 3240 c250 -100 510 -140 780 -100 340 50 440 30 590 -150 100 -110 160 -230 140 -260 -90 -90 -1860 -510 -1920 -450 -60 60 -70 1120 -10 1120 20 0 210 -70 420 -160z"
+            ></path>
+          </g>
         </svg>
+
         <span class="text-lg font-semibold" style="color: var(--md-text-primary)">MDViewer</span>
       </div>
       <div class="flex items-center gap-2">
         <a
-          href="https://github.com/luckhassel"
+          href="https://github.com/rwbe"
           target="_blank"
           rel="noopener noreferrer"
           class="toolbar-btn flex items-center justify-center"
@@ -275,7 +292,7 @@ Este texto é **negrito**, este é *itálico*, e este é ***ambos***. Você tamb
 **Lista não ordenada:**
 - Primeiro item
 - Segundo item
-  - Item aninhado
+- Terceiro item
 
 **Lista ordenada:**
 1. Primeiro passo
