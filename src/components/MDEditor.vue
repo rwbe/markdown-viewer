@@ -204,73 +204,73 @@ console.log('Olá, Mundo!')
 </template>
 
 <script setup lang="ts">
-import DOMPurify from 'dompurify';
-import hljs from 'highlight.js';
-import 'highlight.js/styles/github-dark.css';
-import { marked } from 'marked';
-import { computed, onMounted, ref, watch } from 'vue';
+import DOMPurify from 'dompurify'
+import hljs from 'highlight.js'
+import 'highlight.js/styles/github-dark.css'
+import { marked } from 'marked'
+import { computed, onMounted, ref, watch } from 'vue'
 
 marked.setOptions({
   breaks: true,
   gfm: true,
-});
+})
 
-const renderer = new marked.Renderer();
+const renderer = new marked.Renderer()
 
 renderer.link = (token: any) => {
-  return `<a href="${token.href}" target="_blank" rel="noopener noreferrer">${token.text}</a>`;
-};
+  return `<a href="${token.href}" target="_blank" rel="noopener noreferrer">${token.text}</a>`
+}
 
 renderer.codespan = (token: any) => {
   return `<code style="background: var(--md-bg-tertiary); color: var(--md-accent);">${DOMPurify.sanitize(
-    token.text
-  )}</code>`;
-};
+    token.text,
+  )}</code>`
+}
 
 renderer.code = (token: any) => {
-  const language = token.lang || 'plaintext';
-  const code = token.text;
-  let highlighted = code;
+  const language = token.lang || 'plaintext'
+  const code = token.text
+  let highlighted = code
 
   try {
-    highlighted = hljs.highlight(code, { language, ignoreIllegals: true }).value;
+    highlighted = hljs.highlight(code, { language, ignoreIllegals: true }).value
   } catch {
-    highlighted = DOMPurify.sanitize(code);
+    highlighted = DOMPurify.sanitize(code)
   }
 
-  return `<pre style="background: var(--md-bg-secondary); border-color: var(--md-border);"><code class="hljs language-${language}">${highlighted}</code></pre>`;
-};
+  return `<pre style="background: var(--md-bg-secondary); border-color: var(--md-border);"><code class="hljs language-${language}">${highlighted}</code></pre>`
+}
 
 renderer.table = (token: any) => {
-  let headerRow = '<tr>';
+  let headerRow = '<tr>'
   token.header.forEach((cell: any) => {
-    const align = cell.align ? ` style="text-align: ${cell.align}"` : '';
-    headerRow += `<th${align}>${cell.text}</th>`;
-  });
-  headerRow += '</tr>';
+    const align = cell.align ? ` style="text-align: ${cell.align}"` : ''
+    headerRow += `<th${align}>${cell.text}</th>`
+  })
+  headerRow += '</tr>'
 
-  let bodyRows = '';
+  let bodyRows = ''
   token.rows.forEach((row: any) => {
-    bodyRows += '<tr>';
+    bodyRows += '<tr>'
     row.forEach((cell: any) => {
-      const align = cell.align ? ` style="text-align: ${cell.align}"` : '';
-      bodyRows += `<td${align}>${cell.text}</td>`;
-    });
-    bodyRows += '</tr>';
-  });
+      const align = cell.align ? ` style="text-align: ${cell.align}"` : ''
+      bodyRows += `<td${align}>${cell.text}</td>`
+    })
+    bodyRows += '</tr>'
+  })
 
-  return `<table class="md-table"><thead>${headerRow}</thead><tbody>${bodyRows}</tbody></table>`;
-};
+  return `<table class="md-table"><thead>${headerRow}</thead><tbody>${bodyRows}</tbody></table>`
+}
 
 renderer.checkbox = (token: any) => {
   return `<input type="checkbox" ${
     token.checked ? 'checked' : ''
-  } disabled class="task-checkbox" />`;
-};
+  } disabled class="task-checkbox" />`
+}
 
-marked.use({ renderer });
+marked.use({ renderer })
 
-const editorRef = ref<HTMLTextAreaElement | null>(null);
+const editorRef = ref<HTMLTextAreaElement | null>(null)
 const markdown = ref(`# Bem-vindo ao MDViewer
 
 Um editor Markdown moderno e limpo, com visualização em tempo real.
@@ -309,6 +309,7 @@ Este texto é **negrito**, este é *itálico*, e este é ***ambos***. Você tamb
 Código inline \`code\` fica assim.
 
 \`\`\`javascript
+// função que exibe uma saudação personalizada
 function cumprimentar(nome) {
   console.log(\`Olá, \${nome}!\`)
 }
@@ -336,14 +337,14 @@ Visite [GitHub](https://github.com) para mais informações.
 ---
 
 Comece a editar para ver a mágica acontecer!
-`);
+`)
 
-const history = ref<string[]>([]);
-const isLight = ref(false);
-const copyMessage = ref('Copy Markdown');
+const history = ref<string[]>([])
+const isLight = ref(false)
+const copyMessage = ref('Copy Markdown')
 
 const renderedHtml = computed(() => {
-  const rawHtml = marked(markdown.value) as string;
+  const rawHtml = marked(markdown.value) as string
   return DOMPurify.sanitize(rawHtml, {
     ALLOWED_TAGS: [
       'h1',
@@ -389,85 +390,85 @@ const renderedHtml = computed(() => {
       'checked',
       'disabled',
     ],
-  });
-});
+  })
+})
 
 const toggleTheme = () => {
-  isLight.value = !isLight.value;
-  localStorage.setItem('mdviewer-theme', isLight.value ? 'light' : 'dark');
-};
+  isLight.value = !isLight.value
+  localStorage.setItem('mdviewer-theme', isLight.value ? 'light' : 'dark')
+}
 
 const clearContent = () => {
-  history.value.push(markdown.value);
-  markdown.value = '';
-};
+  history.value.push(markdown.value)
+  markdown.value = ''
+}
 
 const undoAction = () => {
   if (history.value.length > 0) {
-    markdown.value = history.value.pop() || '';
+    markdown.value = history.value.pop() || ''
   }
-};
+}
 
 const copyMarkdown = async () => {
   try {
-    await navigator.clipboard.writeText(markdown.value);
-    copyMessage.value = 'Copied!';
+    await navigator.clipboard.writeText(markdown.value)
+    copyMessage.value = 'Copied!'
     setTimeout(() => {
-      copyMessage.value = 'Copy Markdown';
-    }, 2000);
+      copyMessage.value = 'Copy Markdown'
+    }, 2000)
   } catch {
-    const textarea = document.createElement('textarea');
-    textarea.value = markdown.value;
-    document.body.appendChild(textarea);
-    textarea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textarea);
-    copyMessage.value = 'Copied!';
+    const textarea = document.createElement('textarea')
+    textarea.value = markdown.value
+    document.body.appendChild(textarea)
+    textarea.select()
+    document.execCommand('copy')
+    document.body.removeChild(textarea)
+    copyMessage.value = 'Copied!'
     setTimeout(() => {
-      copyMessage.value = 'Copy Markdown';
-    }, 2000);
+      copyMessage.value = 'Copy Markdown'
+    }, 2000)
   }
-};
+}
 
 const exportMarkdown = () => {
-  const blob = new Blob([markdown.value], { type: 'text/markdown' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'document.md';
-  a.click();
-  URL.revokeObjectURL(url);
-};
+  const blob = new Blob([markdown.value], { type: 'text/markdown' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'document.md'
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 const handleKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Tab') {
-    e.preventDefault();
-    const target = e.target as HTMLTextAreaElement;
-    const start = target.selectionStart;
-    const end = target.selectionEnd;
-    markdown.value = markdown.value.substring(0, start) + '  ' + markdown.value.substring(end);
+    e.preventDefault()
+    const target = e.target as HTMLTextAreaElement
+    const start = target.selectionStart
+    const end = target.selectionEnd
+    markdown.value = markdown.value.substring(0, start) + '  ' + markdown.value.substring(end)
     setTimeout(() => {
-      target.selectionStart = target.selectionEnd = start + 2;
-    }, 0);
+      target.selectionStart = target.selectionEnd = start + 2
+    }, 0)
   }
-};
+}
 
 watch(markdown, (newVal, oldVal) => {
   if (oldVal && newVal !== oldVal) {
-    const lastHistory = history.value[history.value.length - 1];
+    const lastHistory = history.value[history.value.length - 1]
     if (lastHistory !== oldVal) {
-      history.value.push(oldVal);
-      if (history.value.length > 50) history.value.shift();
+      history.value.push(oldVal)
+      if (history.value.length > 50) history.value.shift()
     }
   }
-});
+})
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem('mdviewer-theme');
+  const savedTheme = localStorage.getItem('mdviewer-theme')
   if (savedTheme === 'light') {
-    isLight.value = true;
+    isLight.value = true
   }
-});
+})
 </script>
 
 <style scoped>
