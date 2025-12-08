@@ -140,16 +140,67 @@ body {
   scrollbar-color: var(--md-border) var(--md-bg-secondary);
 }
 
+/* Dark theme syntax highlighting */
+:deep(.hljs) {
+  color: #e6edf3;
+}
+
+:deep(.hljs-keyword),
+:deep(.hljs-selector-tag),
+:deep(.hljs-section),
+:deep(.hljs-link) {
+  color: #ff7b72;
+}
+
+:deep(.hljs-string),
+:deep(.hljs-title),
+:deep(.hljs-name),
+:deep(.hljs-type),
+:deep(.hljs-attribute),
+:deep(.hljs-symbol),
+:deep(.hljs-bullet),
+:deep(.hljs-addition),
+:deep(.hljs-variable),
+:deep(.hljs-template-tag),
+:deep(.hljs-template-variable) {
+  color: #a5d6ff;
+}
+
+:deep(.hljs-comment),
+:deep(.hljs-quote),
+:deep(.hljs-deletion),
+:deep(.hljs-meta) {
+  color: #8b949e;
+  font-style: italic;
+}
+
+:deep(.hljs-number),
+:deep(.hljs-regexp),
+:deep(.hljs-literal),
+:deep(.hljs-built_in) {
+  color: #79c0ff;
+}
+
+:deep(.hljs-function) {
+  color: #d2a8ff;
+}
+
+:deep(.hljs-class),
+:deep(.hljs-params) {
+  color: #ffa657;
+}
+
+/* Light theme syntax highlighting */
 .light :deep(.hljs) {
-  background: var(--md-bg-secondary) !important;
+  background: #f6f8fa !important;
+  color: #24292f;
 }
 
 .light :deep(.hljs-keyword),
 .light :deep(.hljs-selector-tag),
-.light :deep(.hljs-literal),
 .light :deep(.hljs-section),
 .light :deep(.hljs-link) {
-  color: #d73a49;
+  color: #cf222e;
 }
 
 .light :deep(.hljs-string),
@@ -163,19 +214,29 @@ body {
 .light :deep(.hljs-variable),
 .light :deep(.hljs-template-tag),
 .light :deep(.hljs-template-variable) {
-  color: #032f62;
+  color: #0a3069;
 }
 
 .light :deep(.hljs-comment),
 .light :deep(.hljs-quote),
 .light :deep(.hljs-deletion),
 .light :deep(.hljs-meta) {
-  color: #6a737d;
+  color: #8c959f;
+  font-style: italic;
 }
 
 .light :deep(.hljs-number),
 .light :deep(.hljs-regexp),
 .light :deep(.hljs-literal),
 .light :deep(.hljs-built_in) {
-  color: #005cc5;
+  color: #0550ae;
+}
+
+.light :deep(.hljs-function) {
+  color: #8250df;
+}
+
+.light :deep(.hljs-class),
+.light :deep(.hljs-params) {
+  color: #953800;
 }

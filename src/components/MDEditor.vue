@@ -375,6 +375,7 @@ const renderedHtml = computed(() => {
       'td',
       'img',
       'input',
+      'span',
     ],
     ALLOWED_ATTR: [
       'href',
@@ -484,8 +485,17 @@ textarea::placeholder {
   font-size: 0.875rem;
 }
 
+.light :deep(.hljs) {
+  background: var(--md-bg-secondary) !important;
+  color: #1f2328 !important;
+}
+
 :deep(.hljs) {
   background: transparent;
+}
+
+.light :deep(.hljs-comment) {
+  color: #6a737d !important;
 }
 
 :deep(.md-table) {
